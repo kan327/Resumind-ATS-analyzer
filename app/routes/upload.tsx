@@ -64,6 +64,7 @@ const upload = () => {
     await kv.set(`resume:${uuid}`, JSON.stringify(data))
     setStatusText('analyze complete, redirecting...')
     console.log(data);
+    navigate(`/resume/${data.id}`)
   }
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
