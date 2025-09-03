@@ -20,29 +20,29 @@ const resume = () => {
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const navigate = useNavigate()
 
-  // useEffect(() => {
-  //   if (!isLoading && !auth.isAuthenticated) navigate(`/auth?next=/resume${id}`)
-  // }, [isLoading])
+  useEffect(() => {
+    if (!isLoading && !auth.isAuthenticated) navigate(`/auth?next=/resume${id}`)
+  }, [isLoading])
 
   useEffect(() => {
     const loadResume = async () => {
-      // const resume = await kv.get(`resume:${id}`);
-      // if (!resume) return
-      // const data = JSON.parse(resume)
+      const resume = await kv.get(`resume:${id}`);
+      if (!resume) return
+      const data = JSON.parse(resume)
 
-      // const resumeBlob = await fs.read(data.resumePath)
-      // if (!resumeBlob) return
-      // const pdfBlob = new Blob([resumeBlob], { type: 'application/pdf' })
-      // const resumeUrl = URL.createObjectURL(pdfBlob)
-      // setResumeUrl(resumeUrl);
+      const resumeBlob = await fs.read(data.resumePath)
+      if (!resumeBlob) return
+      const pdfBlob = new Blob([resumeBlob], { type: 'application/pdf' })
+      const resumeUrl = URL.createObjectURL(pdfBlob)
+      setResumeUrl(resumeUrl);
 
-      // const imageBlob = await fs.read(data.imagePath)
-      // if (!imageBlob) return
-      // const imageUrl = URL.createObjectURL(imageBlob)
-      // setImageUrl(imageUrl)
+      const imageBlob = await fs.read(data.imagePath)
+      if (!imageBlob) return
+      const imageUrl = URL.createObjectURL(imageBlob)
+      setImageUrl(imageUrl)
 
-      // setFeedback(data.feedback) # The REAL ONE IS HERE !!!!!!!!!!!!!!!!!!!
-      setFeedback(resumes[0]['feedback'])
+      setFeedback(data.feedback) 
+      // setFeedback(resumes[0]['feedback']) # dummy data
     }
 
     loadResume()

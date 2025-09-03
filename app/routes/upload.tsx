@@ -29,7 +29,9 @@ const upload = () => {
     if(!uploadedFile) return setStatusText('error failed to upload file')
 
     setStatusText('converting to image...')
+    console.log(file);
     const imageFile = await convertPdfToImage(file)
+    console.log(imageFile);
     if(!imageFile.file) return setStatusText('failed to convert pdf to image')
     
     setStatusText('uploading the image...')

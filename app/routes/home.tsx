@@ -25,7 +25,10 @@ export default function Home() {
   useEffect(() => {
     const loadResumes = async () => {
       setloadingResumes(true)
+      console.log('resumes loading...');
       const resumes = (await kv.list('resume:*', true)) as KVItem[]
+      console.log(resumes);
+      
       const parsedResumes = resumes?.map((resume) => (
         JSON.parse(resume.value) as Resume
       ))
@@ -33,7 +36,7 @@ export default function Home() {
       setloadingResumes(false)
     }
 
-    loadResumes
+    loadResumes()
   }, [])
 
   useEffect

@@ -352,8 +352,8 @@ export const usePuterStore = create<PuterStore>((set, get) => {
           ],
         },
       ],
-      { model: "claude-sonnet-4" }
-      // { model: "claude-3-7-sonnet" } // #KEY_ERR_HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+      // { model: "claude-sonnet-4" }
+      { model: "claude-3-7-sonnet" } // #KEY_ERR_HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     ) as Promise<AIResponse | undefined>;
   };
 

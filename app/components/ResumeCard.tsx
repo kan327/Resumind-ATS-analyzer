@@ -15,6 +15,7 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
       let url = URL.createObjectURL(blob)
       setResumeUrl(url);
     }
+    loadResume()
   }, [imagePath])
   return (
     <Link to={`/resume/${id}`} className="resume-card animate-in fade-in duration-1000">
